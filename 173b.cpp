@@ -35,31 +35,33 @@ int main() {
         spell_counts[n - 1][j] = 1;
         queue.push({ .i = n - 1, .j = j });
     }
+    Column col;
     int spell_count = -1;
     while (!queue.empty()) {
-        if (queue.front().i == 0) {
-            spell_count = spell_counts[queue.front().i][queue.front().j];
+        col = queue.front();
+        queue.pop();
+        if (col.i == 0) {
+            spell_count = spell_counts[col.i][col.j];
             break;
         }
-        for (unsigned int i : ver[queue.front().j]) {
-            if (i == queue.front().i || spell_counts[i][queue.front().j] != -1) {
+        for (unsigned int i : ver[col.j]) {
+            if (i == col.i || spell_counts[i][col.j] != -1) {
                 continue;
             }
-            spell_counts[i][queue.front().j] =
-                spell_counts[queue.front().i][queue.front().j] + 1;
-            queue.push({ .i = i, .j = queue.front().j });
+            spell_counts[i][col.j] =
+                spell_counts[col.i][col.j] + 1;
+            queue.push({ .i = i, .j = col.j });
         }
-        ver[queue.front().j].clear();
-        for (unsigned int j : hor[queue.front().i]) {
-            if (j == queue.front().j || spell_counts[queue.front().i][j] != -1) {
+        ver[col.j].clear();
+        for (unsigned int j : hor[col.i]) {
+            if (j == col.j || spell_counts[col.i][j] != -1) {
                 continue;
             }
-            spell_counts[queue.front().i][j] =
-                spell_counts[queue.front().i][queue.front().j] + 1;
-            queue.push({ .i = queue.front().i, .j = j });
+            spell_counts[col.i][j] =
+                spell_counts[col.i][col.j] + 1;
+            queue.push({ .i = col.i, .j = j });
         }
-        hor[queue.front().i].clear();
-        queue.pop();
+        hor[col.i].clear();
     }
     std::println("{}", spell_count);
     return 0;
