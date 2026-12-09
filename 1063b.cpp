@@ -38,8 +38,8 @@ int main() {
     std::vector<std::array<State, nm_max + 1>> states(n + 1);
     states[r][c] = { .x = x, .y = y };
     std::queue<Cell> queue;
-    Cell cell;
     queue.push({ .i = r, .j = c });
+    Cell cell;
     while (!queue.empty()) {
         cell = queue.front();
         queue.pop();
