@@ -8,7 +8,7 @@ int main() {
     std::cin.tie(nullptr);
     unsigned int t;
     std::cin >> t;
-    unsigned long long a, b;
+    unsigned int a, b;
     while (t-- > 0) {
         std::cin >> a >> b;
         if (a == 1) {
