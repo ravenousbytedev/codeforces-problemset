@@ -9,7 +9,7 @@
 constexpr unsigned int nm_max = 2000;
 
 struct State {
-    unsigned long long x, y;
+    unsigned int x, y;
 };
 
 struct Cell {
@@ -19,8 +19,7 @@ struct Cell {
 int main() {
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
-    unsigned int n, m, r, c;
-    unsigned long long x, y;
+    unsigned int n, m, r, c, x, y;
     std::cin >> n >> m >> r >> c >> x >> y >> std::ws;
     std::array<std::bitset<nm_max + 1>, nm_max + 1> labyrinth;
     for (unsigned int i = 1; i <= n; ++i) {
