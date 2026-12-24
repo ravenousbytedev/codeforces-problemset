@@ -7,9 +7,7 @@ int main() {
     std::cin.tie(nullptr);
     unsigned int t;
     std::cin >> t;
-    unsigned int n;
-    unsigned long long ai, max_ai;
-    unsigned int max_ai_i;
+    unsigned int n, ai, max_ai, max_ai_i;
     while (t-- > 0) {
         std::cin >> n;
         max_ai = 0;
