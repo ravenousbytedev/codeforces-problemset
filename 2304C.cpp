@@ -11,9 +11,8 @@ int main() {
     std::cin.tie(nullptr);
     unsigned int t;
     std::cin >> t;
-    unsigned int n;
-    unsigned long long s;
-    std::array<unsigned long long, n_max> a;
+    unsigned int n, s;
+    std::array<unsigned int, n_max> a;
     while (t-- > 0) {
         std::cin >> n >> s;
         if (s < n * (n + 1) / 2) {
